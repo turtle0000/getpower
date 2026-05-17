@@ -4,6 +4,7 @@ import { useState } from "react";
 import { TrackRecord } from "@/types";
 import { saveRecord, deleteRecord } from "@/app/actions/recordActions";
 import { Trash2, Plus, Edit2, X, Save, Upload, Loader2, Image as ImageIcon } from "lucide-react";
+import { getGoogleDrivePreviewUrl } from "@/lib/utils";
 
 const isYouTube = (url: string) => {
     if (!url) return false;
@@ -53,6 +54,17 @@ export function RecordManager({ initialRecords }: RecordManagerProps) {
         return labels[type] || type;
     };
 
+    const getCategoryLabel = (category: string) => {
+        const labels: Record<string, string> = {
+            "New Buildings": "新建物",
+            "Revamping": "汰舊換新",
+            "Consultancy": "電力顧問",
+            "Self-Built": "自建電廠/出租屋頂",
+            "Special": "創新太陽能"
+        };
+        return labels[category] || category;
+    };
+
     const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
         const files = Array.from(e.target.files || []);
         if (files.length === 0) return;
@@ -61,16 +73,35 @@ export function RecordManager({ initialRecords }: RecordManagerProps) {
         try {
             const uploadedUrls: string[] = [];
             for (const file of files) {
-                const formData = new FormData();
-                formData.append("file", file);
-                const res = await fetch("/api/upload", {
-                    method: "POST",
-                    body: formData,
+                // Read file as base64
+                const reader = new FileReader();
+                const fileData = await new Promise<string>((resolve) => {
+                    reader.onload = () => resolve(reader.result as string);
+                    reader.readAsDataURL(file);
                 });
 
-                if (!res.ok) throw new Error("Upload failed");
+                const res = await fetch("/api/google", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        targetUrl: process.env.NEXT_PUBLIC_GOOGLE_SYNC_URL,
+                        action: "upload",
+                        rootFolder: "Getpower_Website_Uploads",
+                        projectName: currentRecord.title || "官網工程實績",
+                        fileType: "實績照片",
+                        fileName: file.name,
+                        mimeType: file.type,
+                        fileData: fileData
+                    }),
+                });
+
+                if (!res.ok) {
+                    const errorData = await res.json();
+                    throw new Error(errorData.message || "Upload failed");
+                }
 
                 const data = await res.json();
+                if (data.status === "error") throw new Error(data.message);
                 uploadedUrls.push(data.url);
             }
 
@@ -87,9 +118,9 @@ export function RecordManager({ initialRecords }: RecordManagerProps) {
                 }
                 return { ...prev, image: newImage, images: newImages };
             });
-        } catch (error) {
+        } catch (error: any) {
             console.error("Upload error:", error);
-            alert("圖片上傳失敗，請重試");
+            alert(`圖片上傳失敗: ${error.message || "請重試"}`);
         } finally {
             setUploading(false);
         }
@@ -101,23 +132,43 @@ export function RecordManager({ initialRecords }: RecordManagerProps) {
 
         setUploadingVideo(true);
         try {
-            const formData = new FormData();
-            formData.append("file", file);
-            const res = await fetch("/api/upload", {
-                method: "POST",
-                body: formData,
+            // Read file as base64
+            const reader = new FileReader();
+            const fileData = await new Promise<string>((resolve) => {
+                reader.onload = () => resolve(reader.result as string);
+                reader.readAsDataURL(file);
             });
 
-            if (!res.ok) throw new Error("Upload failed");
+            const res = await fetch("/api/google", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    targetUrl: process.env.NEXT_PUBLIC_GOOGLE_SYNC_URL,
+                    action: "upload",
+                    rootFolder: "Getpower_Website_Uploads",
+                    projectName: currentRecord.title || "官網工程實績",
+                    fileType: "實績影片",
+                    fileName: file.name,
+                    mimeType: file.type,
+                    fileData: fileData
+                }),
+            });
+
+            if (!res.ok) {
+                const errorData = await res.json();
+                throw new Error(errorData.message || "Upload failed");
+            }
 
             const data = await res.json();
+            if (data.status === "error") throw new Error(data.message);
+
             setCurrentRecord(prev => {
                 const updatedVideos = [...(prev.videos || []), data.url];
                 return { ...prev, videos: updatedVideos };
             });
-        } catch (error) {
+        } catch (error: any) {
             console.error("Video upload error:", error);
-            alert("影片上傳失敗，請重試");
+            alert(`影片上傳失敗: ${error.message || "請重試"}`);
         } finally {
             setUploadingVideo(false);
         }
@@ -189,20 +240,25 @@ export function RecordManager({ initialRecords }: RecordManagerProps) {
             type: currentRecord.type || "Factory",
         } as TrackRecord;
 
-        await saveRecord(recordToSave);
+        try {
+            await saveRecord(recordToSave);
 
-        // Optimistic update
-        const existingIndex = records.findIndex((r) => r.id === currentRecord.id);
-        if (existingIndex !== -1) {
-            const newRecords = [...records];
-            newRecords[existingIndex] = recordToSave;
-            setRecords(newRecords);
-        } else {
-            setRecords([...records, recordToSave]);
+            // Optimistic update
+            const existingIndex = records.findIndex((r) => r.id === currentRecord.id);
+            if (existingIndex !== -1) {
+                const newRecords = [...records];
+                newRecords[existingIndex] = recordToSave;
+                setRecords(newRecords);
+            } else {
+                setRecords([...records, recordToSave]);
+            }
+
+            setIsEditing(false);
+            setCurrentRecord({});
+        } catch (error: any) {
+            console.error("Save error:", error);
+            alert(`儲存失敗: ${error.message || "請重試"}`);
         }
-
-        setIsEditing(false);
-        setCurrentRecord({});
     };
 
     return (
@@ -346,7 +402,7 @@ export function RecordManager({ initialRecords }: RecordManagerProps) {
                                         {[currentRecord.image, ...(currentRecord.images || [])].filter(Boolean).map((img, idx) => (
                                             <div key={idx} className="relative w-32 h-24 rounded-lg overflow-hidden border border-gray-200">
                                                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                                                <img src={img as string} alt={`Preview ${idx}`} className="w-full h-full object-cover" />
+                                                <img src={getGoogleDrivePreviewUrl(img as string)} alt={`Preview ${idx}`} className="w-full h-full object-cover" />
                                                 <button
                                                     type="button"
                                                     onClick={() => removeImage(idx)}
@@ -520,43 +576,60 @@ export function RecordManager({ initialRecords }: RecordManagerProps) {
                                 <thead>
                                     <tr>
                                         <th scope="col" className="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-0">標題</th>
-                                        <th scope="col" className="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">類型</th>
+                                        <th scope="col" className="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">分類與類型</th>
                                         <th scope="col" className="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">地點</th>
                                         <th scope="col" className="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">容量</th>
-                                        <th scope="col" className="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">圖片/影片</th>
+                                        <th scope="col" className="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">媒體內容</th>
                                         <th scope="col" className="relative py-3.5 pl-3 pr-4 sm:pr-0">
                                             <span className="sr-only">Edit</span>
                                         </th>
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-gray-200">
-                                    {records.map((record) => (
-                                        <tr key={record.id}>
-                                            <td className="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-0">{record.title}</td>
-                                            <td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{record.category || "-"}</td>
-                                            <td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-                                                {record.type === "Other" && record.customType
-                                                    ? `${getTypeLabel(record.type)} (${record.customType})`
-                                                    : getTypeLabel(record.type)}
-                                            </td>
-                                            <td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{record.location}</td>
-                                            <td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{record.capacity}</td>
-                                            <td className="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-0">
-                                                <button
-                                                    onClick={() => handleEdit(record)}
-                                                    className="text-indigo-600 hover:text-indigo-900 mr-4"
-                                                >
-                                                    <Edit2 className="w-4 h-4" />
-                                                </button>
-                                                <button
-                                                    onClick={() => handleDelete(record.id)}
-                                                    className="text-red-600 hover:text-red-900"
-                                                >
-                                                    <Trash2 className="w-4 h-4" />
-                                                </button>
-                                            </td>
-                                        </tr>
-                                    ))}
+                                    {records.map((record) => {
+                                        const imgCount = [record.image, ...(record.images || [])].filter(Boolean).length;
+                                        const vidCount = (record.videos || []).length;
+                                        return (
+                                            <tr key={record.id}>
+                                                <td className="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-0">
+                                                    <div className="font-semibold text-gray-950">{record.title}</div>
+                                                    <div className="text-xs text-gray-400 mt-0.5">年份: {record.year || "-"}</div>
+                                                </td>
+                                                <td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+                                                    <span className="inline-flex items-center rounded-md bg-indigo-50 px-2 py-1 text-xs font-medium text-indigo-700 ring-1 ring-inset ring-indigo-700/10 mr-1.5">
+                                                        {getCategoryLabel(record.category || "New Buildings")}
+                                                    </span>
+                                                    <span className="text-gray-600 text-xs">
+                                                        {record.type === "Other" && record.customType
+                                                            ? `${getTypeLabel(record.type)} (${record.customType})`
+                                                            : getTypeLabel(record.type)}
+                                                    </span>
+                                                </td>
+                                                <td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{record.location}</td>
+                                                <td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{record.capacity}</td>
+                                                <td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500 text-xs">
+                                                    {imgCount > 0 && <span>{imgCount} 張圖片</span>}
+                                                    {imgCount > 0 && vidCount > 0 && <span> / </span>}
+                                                    {vidCount > 0 && <span>{vidCount} 部影片</span>}
+                                                    {imgCount === 0 && vidCount === 0 && <span className="text-gray-400">無媒體</span>}
+                                                </td>
+                                                <td className="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-0">
+                                                    <button
+                                                        onClick={() => handleEdit(record)}
+                                                        className="text-indigo-600 hover:text-indigo-900 mr-4"
+                                                    >
+                                                        <Edit2 className="w-4 h-4" />
+                                                    </button>
+                                                    <button
+                                                        onClick={() => handleDelete(record.id)}
+                                                        className="text-red-600 hover:text-red-900"
+                                                    >
+                                                        <Trash2 className="w-4 h-4" />
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        );
+                                    })}
                                 </tbody>
                             </table>
                         </div>

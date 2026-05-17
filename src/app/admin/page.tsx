@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Video, BarChart3, LayoutDashboard, FileText } from "lucide-react";
+import { DataMigrator } from "@/components/admin/DataMigrator";
 
 export default function AdminPage() {
     return (
@@ -71,6 +72,8 @@ export default function AdminPage() {
                         </div>
                     </Link>
                 </div>
+
+                <DataMigrator />
             </div>
         </div>
     );

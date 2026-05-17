@@ -4,6 +4,7 @@ import { useState } from "react";
 import { CaseStudy } from "@/types";
 import { saveCase, deleteCase } from "@/app/actions/caseActions";
 import { Trash2, Plus, Edit2, X, Save, Upload, Loader2, Image as ImageIcon } from "lucide-react";
+import { getGoogleDrivePreviewUrl } from "@/lib/utils";
 
 interface CaseManagerProps {
     initialCases: CaseStudy[];
@@ -55,23 +56,43 @@ export function CaseManager({ initialCases }: CaseManagerProps) {
         if (!file) return;
 
         setUploading(true);
-        const formData = new FormData();
-        formData.append("file", file);
 
         try {
-            const res = await fetch("/api/upload", {
-                method: "POST",
-                body: formData,
+            // Read file as base64
+            const reader = new FileReader();
+            const fileData = await new Promise<string>((resolve) => {
+                reader.onload = () => resolve(reader.result as string);
+                reader.readAsDataURL(file);
             });
 
-            if (!res.ok) throw new Error("Upload failed");
+            const res = await fetch("/api/google", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    targetUrl: process.env.NEXT_PUBLIC_GOOGLE_SYNC_URL,
+                    action: "upload",
+                    rootFolder: "Getpower_Website_Uploads",
+                    projectName: currentCase.title || "官網精選個案",
+                    fileType: "案場照片",
+                    fileName: file.name,
+                    mimeType: file.type,
+                    fileData: fileData
+                }),
+            });
+
+            if (!res.ok) {
+                const errorData = await res.json();
+                throw new Error(errorData.message || "Upload failed");
+            }
 
             const data = await res.json();
+            if (data.status === "error") throw new Error(data.message);
+
             const currentImages = currentCase.images || [];
             setCurrentCase((prev) => ({ ...prev, images: [...currentImages, data.url] }));
-        } catch (error) {
+        } catch (error: any) {
             console.error("Upload error:", error);
-            alert("圖片上傳失敗，請重試");
+            alert(`圖片上傳失敗: ${error.message || "請重試"}`);
         } finally {
             setUploading(false);
         }
@@ -91,20 +112,25 @@ export function CaseManager({ initialCases }: CaseManagerProps) {
             return;
         }
 
-        await saveCase(currentCase as CaseStudy);
+        try {
+            await saveCase(currentCase as CaseStudy);
 
-        // Optimistic update
-        const existingIndex = cases.findIndex((c) => c.id === currentCase.id);
-        if (existingIndex !== -1) {
-            const newCases = [...cases];
-            newCases[existingIndex] = currentCase as CaseStudy;
-            setCases(newCases);
-        } else {
-            setCases([...cases, currentCase as CaseStudy]);
+            // Optimistic update
+            const existingIndex = cases.findIndex((c) => c.id === currentCase.id);
+            if (existingIndex !== -1) {
+                const newCases = [...cases];
+                newCases[existingIndex] = currentCase as CaseStudy;
+                setCases(newCases);
+            } else {
+                setCases([...cases, currentCase as CaseStudy]);
+            }
+
+            setIsEditing(false);
+            setCurrentCase({});
+        } catch (error: any) {
+            console.error("Save error:", error);
+            alert(`儲存失敗: ${error.message || "請重試"}`);
         }
-
-        setIsEditing(false);
-        setCurrentCase({});
     };
 
     return (
@@ -218,7 +244,7 @@ export function CaseManager({ initialCases }: CaseManagerProps) {
                                     {currentCase.images?.map((img, index) => (
                                         <div key={index} className="relative aspect-[4/3] rounded-lg overflow-hidden border border-gray-200 group">
                                             {/* eslint-disable-next-line @next/next/no-img-element */}
-                                            <img src={img} alt={`Preview ${index}`} className="w-full h-full object-cover" />
+                                            <img src={getGoogleDrivePreviewUrl(img)} alt={`Preview ${index}`} className="w-full h-full object-cover" />
                                             <button
                                                 type="button"
                                                 onClick={() => removeImage(index)}

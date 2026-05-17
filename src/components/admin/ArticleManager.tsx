@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { Article } from "@/types";
 import { saveArticle, deleteArticle } from "@/app/actions/articleActions";
-import { Trash2, Plus, Edit } from "lucide-react";
+import { Trash2, Plus, Edit, Upload, Loader2 } from "lucide-react";
+import { getGoogleDrivePreviewUrl } from "@/lib/utils";
 
 import { RichTextEditor } from "./RichTextEditor";
 
@@ -15,6 +16,51 @@ export function ArticleManager({ initialArticles }: ArticleManagerProps) {
     const [articles, setArticles] = useState<Article[]>(initialArticles);
     const [isEditing, setIsEditing] = useState(false);
     const [currentArticle, setCurrentArticle] = useState<Partial<Article>>({});
+    const [uploading, setUploading] = useState(false);
+
+    const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+
+        setUploading(true);
+        try {
+            const reader = new FileReader();
+            const fileData = await new Promise<string>((resolve) => {
+                reader.onload = () => resolve(reader.result as string);
+                reader.readAsDataURL(file);
+            });
+
+            const res = await fetch("/api/google", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    targetUrl: process.env.NEXT_PUBLIC_GOOGLE_SYNC_URL,
+                    action: "upload",
+                    rootFolder: "Getpower_Website_Uploads",
+                    projectName: currentArticle.title || "官網專欄文章",
+                    fileType: "文章封面",
+                    fileName: file.name,
+                    mimeType: file.type,
+                    fileData: fileData
+                }),
+            });
+
+            if (!res.ok) {
+                const errorData = await res.json();
+                throw new Error(errorData.message || "Upload failed");
+            }
+
+            const data = await res.json();
+            if (data.status === "error") throw new Error(data.message);
+
+            setCurrentArticle(prev => ({ ...prev, image: data.url }));
+        } catch (error: any) {
+            console.error("Upload error:", error);
+            alert(`圖片上傳失敗: ${error.message || "請重試"}`);
+        } finally {
+            setUploading(false);
+        }
+    };
 
     const handleDelete = async (id: string) => {
         if (!confirm("確定要刪除此文章嗎？")) return;
@@ -58,19 +104,24 @@ export function ArticleManager({ initialArticles }: ArticleManagerProps) {
         }
 
         const articleToSave = currentArticle as Article;
-        await saveArticle(articleToSave);
+        try {
+            await saveArticle(articleToSave);
 
-        const index = articles.findIndex(a => a.id === articleToSave.id);
-        if (index !== -1) {
-            const newArticles = [...articles];
-            newArticles[index] = articleToSave;
-            setArticles(newArticles);
-        } else {
-            setArticles([...articles, articleToSave]);
+            const index = articles.findIndex(a => a.id === articleToSave.id);
+            if (index !== -1) {
+                const newArticles = [...articles];
+                newArticles[index] = articleToSave;
+                setArticles(newArticles);
+            } else {
+                setArticles([...articles, articleToSave]);
+            }
+
+            setIsEditing(false);
+            setCurrentArticle({});
+        } catch (error: any) {
+            console.error("Save error:", error);
+            alert(`儲存失敗: ${error.message || "請重試"}`);
         }
-
-        setIsEditing(false);
-        setCurrentArticle({});
     };
 
     return (
@@ -148,16 +199,43 @@ export function ArticleManager({ initialArticles }: ArticleManagerProps) {
                                         className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2"
                                     />
                                 </div>
-                                <div>
-                                    <label className="block text-sm font-medium text-gray-700">圖片路徑</label>
-                                    <input
-                                        type="text"
-                                        value={currentArticle.image || ""}
-                                        onChange={e => setCurrentArticle({ ...currentArticle, image: e.target.value })}
-                                        className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2"
-                                        placeholder="/images/..."
-                                    />
-                                </div>
+                                 <div>
+                                     <label className="block text-sm font-medium text-gray-700">封面圖片</label>
+                                     <div className="mt-1 flex gap-2">
+                                         <input
+                                             type="text"
+                                             value={currentArticle.image || ""}
+                                             onChange={e => setCurrentArticle({ ...currentArticle, image: e.target.value })}
+                                             className="block flex-1 rounded-md border border-gray-300 px-3 py-2 text-sm"
+                                             placeholder="/images/..."
+                                         />
+                                         <label className="cursor-pointer bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-2 rounded-md flex items-center gap-2 border border-gray-300 transition-colors">
+                                             {uploading ? (
+                                                 <Loader2 size={16} className="animate-spin" />
+                                             ) : (
+                                                 <Upload size={16} />
+                                             )}
+                                             <span className="text-sm whitespace-nowrap">{uploading ? "上傳中" : "上傳"}</span>
+                                             <input
+                                                 type="file"
+                                                 className="sr-only"
+                                                 accept="image/*"
+                                                 onChange={handleImageUpload}
+                                                 disabled={uploading}
+                                             />
+                                         </label>
+                                     </div>
+                                     {currentArticle.image && (
+                                         <div className="mt-2 relative w-32 h-20 rounded-lg overflow-hidden border border-gray-200">
+                                             {/* eslint-disable-next-line @next/next/no-img-element */}
+                                             <img
+                                                 src={getGoogleDrivePreviewUrl(currentArticle.image)}
+                                                 alt="封面預覽"
+                                                 className="w-full h-full object-cover"
+                                             />
+                                         </div>
+                                     )}
+                                 </div>
                             </div>
 
                             <div>

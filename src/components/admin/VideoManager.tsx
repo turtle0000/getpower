@@ -73,20 +73,25 @@ export function VideoManager({ initialVideos }: VideoManagerProps) {
         }
 
         const videoToSave = currentVideo as Video;
-        await saveVideo(videoToSave);
+        try {
+            await saveVideo(videoToSave);
 
-        // Update local state
-        const index = videos.findIndex(v => v.id === videoToSave.id);
-        if (index !== -1) {
-            const newVideos = [...videos];
-            newVideos[index] = videoToSave;
-            setVideos(newVideos);
-        } else {
-            setVideos([...videos, videoToSave]);
+            // Update local state
+            const index = videos.findIndex(v => v.id === videoToSave.id);
+            if (index !== -1) {
+                const newVideos = [...videos];
+                newVideos[index] = videoToSave;
+                setVideos(newVideos);
+            } else {
+                setVideos([...videos, videoToSave]);
+            }
+
+            setIsEditing(false);
+            setCurrentVideo({});
+        } catch (error: any) {
+            console.error("Save error:", error);
+            alert(`儲存失敗: ${error.message || "請重試"}`);
         }
-
-        setIsEditing(false);
-        setCurrentVideo({});
     };
 
     return (

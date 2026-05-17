@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { TrackRecord } from "@/types";
-import { cn } from "@/lib/utils";
+import { cn, getGoogleDrivePreviewUrl } from "@/lib/utils";
 import { X, ChevronLeft, ChevronRight, Images, Play } from "lucide-react";
 
 interface TrackRecordGalleryProps {
@@ -79,7 +79,7 @@ function MediaViewer({ url, type, title }: { url: string; type: 'video' | 'image
         );
     }
     // eslint-disable-next-line @next/next/no-img-element
-    return <img key={url} src={url} alt={title} className="w-full h-full object-contain" />;
+    return <img key={url} src={getGoogleDrivePreviewUrl(url)} alt={title} className="w-full h-full object-contain" />;
 }
 
 // ── Modal component ───────────────────────────────────────────────────────────
@@ -220,7 +220,7 @@ function TrackRecordCard({ record, onClick }: { record: TrackRecord; onClick: ()
             <div className="aspect-[4/3] w-full bg-gray-200 relative">
                 {allImages.length > 0 ? (
                     <img
-                        src={allImages[activeIndex]}
+                        src={getGoogleDrivePreviewUrl(allImages[activeIndex])}
                         alt={record.title}
                         className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                     />
@@ -276,7 +276,7 @@ function TrackRecordCard({ record, onClick }: { record: TrackRecord; onClick: ()
                                         activeIndex === idx ? "border-white ring-2 ring-accent" : "border-white/20 hover:border-white"
                                     )}
                                 >
-                                    <img src={img} alt="" className="w-full h-full object-cover" />
+                                    <img src={getGoogleDrivePreviewUrl(img)} alt="" className="w-full h-full object-cover" />
                                     {isLastAndMore && (
                                         <div className="absolute inset-0 bg-black/60 flex items-center justify-center text-white text-[10px] font-bold">
                                             +{allImages.length - 5}
