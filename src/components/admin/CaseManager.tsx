@@ -15,6 +15,7 @@ export function CaseManager({ initialCases }: CaseManagerProps) {
     const [isEditing, setIsEditing] = useState(false);
     const [currentCase, setCurrentCase] = useState<Partial<CaseStudy>>({});
     const [uploading, setUploading] = useState(false);
+    const [saving, setSaving] = useState(false);
 
     const handleAddNew = () => {
         setIsEditing(true);
@@ -112,6 +113,7 @@ export function CaseManager({ initialCases }: CaseManagerProps) {
             return;
         }
 
+        setSaving(true);
         try {
             await saveCase(currentCase as CaseStudy);
 
@@ -130,6 +132,8 @@ export function CaseManager({ initialCases }: CaseManagerProps) {
         } catch (error: any) {
             console.error("Save error:", error);
             alert(`儲存失敗: ${error.message || "請重試"}`);
+        } finally {
+            setSaving(false);
         }
     };
 
@@ -320,17 +324,23 @@ export function CaseManager({ initialCases }: CaseManagerProps) {
                             <button
                                 type="button"
                                 onClick={() => { setIsEditing(false); setCurrentCase({}); }}
-                                className="rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50"
+                                disabled={saving}
+                                className="rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed flex items-center"
                             >
                                 取消
                             </button>
                             <button
                                 type="button"
                                 onClick={handleSave}
-                                className="rounded-md bg-accent px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-yellow-500"
+                                disabled={saving}
+                                className="rounded-md bg-accent px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-yellow-500 disabled:opacity-50 disabled:cursor-not-allowed flex items-center"
                             >
-                                <Save className="inline-block w-4 h-4 mr-1" />
-                                儲存
+                                {saving ? (
+                                    <Loader2 className="animate-spin inline-block w-4 h-4 mr-1" />
+                                ) : (
+                                    <Save className="inline-block w-4 h-4 mr-1" />
+                                )}
+                                {saving ? "儲存中..." : "儲存"}
                             </button>
                         </div>
                     </div>

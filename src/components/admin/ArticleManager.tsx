@@ -17,6 +17,7 @@ export function ArticleManager({ initialArticles }: ArticleManagerProps) {
     const [isEditing, setIsEditing] = useState(false);
     const [currentArticle, setCurrentArticle] = useState<Partial<Article>>({});
     const [uploading, setUploading] = useState(false);
+    const [saving, setSaving] = useState(false);
 
     const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
@@ -104,6 +105,7 @@ export function ArticleManager({ initialArticles }: ArticleManagerProps) {
         }
 
         const articleToSave = currentArticle as Article;
+        setSaving(true);
         try {
             await saveArticle(articleToSave);
 
@@ -121,6 +123,8 @@ export function ArticleManager({ initialArticles }: ArticleManagerProps) {
         } catch (error: any) {
             console.error("Save error:", error);
             alert(`儲存失敗: ${error.message || "請重試"}`);
+        } finally {
+            setSaving(false);
         }
     };
 
@@ -249,21 +253,24 @@ export function ArticleManager({ initialArticles }: ArticleManagerProps) {
                                 />
                             </div>
 
-                            <div className="flex justify-end gap-2 mt-6">
-                                <button
-                                    type="button"
-                                    onClick={() => setIsEditing(false)}
-                                    className="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50"
-                                >
-                                    取消
-                                </button>
-                                <button
-                                    type="submit"
-                                    className="px-4 py-2 bg-primary text-white rounded-md hover:bg-primary/90"
-                                >
-                                    儲存
-                                </button>
-                            </div>
+                             <div className="flex justify-end gap-2 mt-6">
+                                 <button
+                                     type="button"
+                                     onClick={() => setIsEditing(false)}
+                                     disabled={saving}
+                                     className="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1.5"
+                                 >
+                                     取消
+                                 </button>
+                                 <button
+                                     type="submit"
+                                     disabled={saving}
+                                     className="px-4 py-2 bg-primary text-white rounded-md hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1.5"
+                                 >
+                                     {saving && <Loader2 className="animate-spin w-4 h-4" />}
+                                     {saving ? "儲存中..." : "儲存"}
+                                 </button>
+                             </div>
                         </form>
                     </div>
                 </div>

@@ -39,6 +39,7 @@ export function RecordManager({ initialRecords }: RecordManagerProps) {
     const [currentRecord, setCurrentRecord] = useState<Partial<TrackRecord>>({});
     const [uploading, setUploading] = useState(false);
     const [uploadingVideo, setUploadingVideo] = useState(false);
+    const [saving, setSaving] = useState(false);
 
     const getTypeLabel = (type: string) => {
         const labels: Record<string, string> = {
@@ -240,6 +241,7 @@ export function RecordManager({ initialRecords }: RecordManagerProps) {
             type: currentRecord.type || "Factory",
         } as TrackRecord;
 
+        setSaving(true);
         try {
             await saveRecord(recordToSave);
 
@@ -258,6 +260,8 @@ export function RecordManager({ initialRecords }: RecordManagerProps) {
         } catch (error: any) {
             console.error("Save error:", error);
             alert(`儲存失敗: ${error.message || "請重試"}`);
+        } finally {
+            setSaving(false);
         }
     };
 
@@ -552,7 +556,8 @@ export function RecordManager({ initialRecords }: RecordManagerProps) {
                             <button
                                 type="button"
                                 onClick={() => { setIsEditing(false); setCurrentRecord({}); }}
-                                className="rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50"
+                                disabled={saving}
+                                className="rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed flex items-center"
                             >
                                 <X className="inline-block w-4 h-4 mr-1" />
                                 取消
@@ -560,10 +565,15 @@ export function RecordManager({ initialRecords }: RecordManagerProps) {
                             <button
                                 type="button"
                                 onClick={handleSave}
-                                className="rounded-md bg-accent px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-yellow-500"
+                                disabled={saving}
+                                className="rounded-md bg-accent px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-yellow-500 disabled:opacity-50 disabled:cursor-not-allowed flex items-center"
                             >
-                                <Save className="inline-block w-4 h-4 mr-1" />
-                                儲存
+                                {saving ? (
+                                    <Loader2 className="animate-spin inline-block w-4 h-4 mr-1" />
+                                ) : (
+                                    <Save className="inline-block w-4 h-4 mr-1" />
+                                )}
+                                {saving ? "儲存中..." : "儲存"}
                             </button>
                         </div>
                     </div>
