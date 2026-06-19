@@ -1,4 +1,4 @@
-import { supabase } from './supabase';
+import { hasSupabaseConfig, supabase } from './supabase';
 
 /**
  * Getpower Website - Data Sync Utility
@@ -7,8 +7,8 @@ import { supabase } from './supabase';
  * 方便將官網的 JSON 資料遷移至雲端。
  */
 
-export async function pushDataToCloud(key: string, data: any) {
-    if (!process.env.NEXT_PUBLIC_SUPABASE_URL) return;
+export async function pushDataToCloud(key: string, data: unknown) {
+    if (!hasSupabaseConfig || !supabase) return;
 
     try {
         const { error } = await supabase
@@ -24,7 +24,7 @@ export async function pushDataToCloud(key: string, data: any) {
 }
 
 export async function fetchDataFromCloud(key: string) {
-    if (!process.env.NEXT_PUBLIC_SUPABASE_URL) return null;
+    if (!hasSupabaseConfig || !supabase) return null;
 
     try {
         const { data, error } = await supabase
