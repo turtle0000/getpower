@@ -6,7 +6,11 @@ import { ArticleGrid } from "@/components/content/ArticleGrid";
 import { VideoGrid } from "@/components/content/VideoGrid";
 import { CaseStudyList } from "@/components/content/CaseStudyList";
 import { TrackRecordGallery } from "@/components/content/TrackRecordGallery";
+import { NewBuildingNotes } from "@/components/content/NewBuildingNotes";
+import { ClientLogoMarquee } from "@/components/content/ClientLogoMarquee";
 import { AssessmentForm } from "@/components/forms/AssessmentForm";
+import { ScrollFadeIn } from "@/components/ui/ScrollFadeIn";
+import { ClipboardCheck, DraftingCompass, Droplet, HardHat, PlugZap } from "lucide-react";
 
 export default async function NewBuildingsPage() {
     const allVideos = await getVideos();
@@ -26,30 +30,72 @@ export default async function NewBuildingsPage() {
     // Logic: 2 latest + 2 recommended. For now, we simple take first 4 filtered.
     const displayArticles = newBuildingArticles.slice(0, 4);
     const displayVideos = newBuildingVideos.slice(0, 4);
+    const integrationStages = [
+        {
+            step: "01",
+            title: "設計階段導入",
+            description: "在建築配置、屋頂動線、結構載重與機電管線定案前，先把太陽能系統納入圖面討論，避免日後變成外掛設備。",
+            image: "/uploads/1771557718512_IMG_5218.jpg",
+            icon: DraftingCompass,
+        },
+        {
+            step: "02",
+            title: "預埋與防水整合",
+            description: "配合基礎與結構工程預先處理固定點、接地與防水收邊，降低盲鑽、漏水與保固責任不清的風險。",
+            image: "/uploads/1771557980066_LINE_ALBUM_空拍照_260220_1.jpg",
+            icon: HardHat,
+        },
+        {
+            step: "03",
+            title: "太陽能屋頂施工",
+            description: "依照建築節點完成支架、模組、走線與設備安裝，讓遮雨、隔熱、發電與外觀一併完成。",
+            image: "/uploads/1771557972660_LINE_ALBUM_A區免雜竣工圖_260220_2.jpg",
+            icon: PlugZap,
+        },
+        {
+            step: "04",
+            title: "完工驗收與維運",
+            description: "完成系統測試、併聯驗收與監控設定，後續以維護報告持續追蹤發電表現與案場狀況。",
+            image: "/uploads/LINE_ALBUM_忠孝國小空拍_250710_2.jpg",
+            icon: ClipboardCheck,
+        },
+    ];
 
     return (
         <div className="bg-white">
             {/* Hero Section */}
-            <div className="relative isolate overflow-hidden bg-primary px-6 pt-14 pb-16 lg:px-8">
-                <div className="absolute inset-0 -z-10 bg-black/20"></div>
-                <div className="mx-auto max-w-2xl py-20 sm:py-32 lg:py-40 text-center">
-                    <h1 className="text-4xl font-bold tracking-tight text-white sm:text-6xl">
-                        新建物太陽能解決方案
-                    </h1>
-                    <p className="mt-6 text-lg leading-8 text-gray-200">
-                        從建築設計階段導入光電思維，打造美觀、節能、合規的現代化綠建築。
-                        我們協助建築師、起造人與營造商，實現建築與能源的完美結合。
-                    </p>
-                    <div className="mt-10 flex items-center justify-center gap-x-6">
-                        <a
-                            href="#assessment-form"
-                            className="rounded-md bg-accent px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-yellow-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                        >
-                            立即免費評估
-                        </a>
-                        <a href="#cases" className="text-sm font-semibold leading-6 text-white hover:text-accent transition-colors">
-                            查看成功案例 <span aria-hidden="true">→</span>
-                        </a>
+            <div className="relative isolate overflow-hidden bg-primary px-6 py-12 sm:py-16 lg:px-8 lg:py-20">
+                <div className="absolute inset-0 -z-20">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                        src="/uploads/1771557980066_LINE_ALBUM_空拍照_260220_1.jpg"
+                        alt="新建物屋頂太陽能空拍"
+                        className="h-full w-full object-cover animate-hero-slow-zoom"
+                    />
+                </div>
+                <div className="absolute inset-0 -z-10 bg-primary/45"></div>
+                <div className="absolute inset-0 -z-10 bg-gradient-to-r from-primary/90 via-primary/50 to-primary/10"></div>
+                <div className="mx-auto max-w-7xl">
+                    <div className="max-w-3xl py-6 text-left sm:py-10 lg:py-14">
+                        <p className="text-base font-semibold leading-7 text-accent">新建物太陽能屋頂</p>
+                        <h1 className="mt-3 text-4xl font-bold tracking-tight text-white sm:text-6xl">
+                            新建物太陽能解決方案
+                        </h1>
+                        <p className="mt-6 max-w-2xl text-lg leading-8 text-gray-200">
+                            從建築設計階段導入光電思維，打造美觀、節能、合規的現代化綠建築。
+                            我們協助建築師、起造人與營造商，實現建築與能源的完美結合。
+                        </p>
+                        <div className="mt-10 flex flex-wrap items-center gap-4">
+                            <a
+                                href="#assessment-form"
+                                className="rounded-md bg-accent px-4 py-3 text-sm font-semibold text-white shadow-sm hover:bg-yellow-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                            >
+                                立即免費評估
+                            </a>
+                            <a href="#cases" className="text-sm font-semibold leading-6 text-white hover:text-accent transition-colors">
+                                查看成功案例 <span aria-hidden="true">→</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -57,7 +103,7 @@ export default async function NewBuildingsPage() {
             {/* Risks Section */}
             <div className="bg-white py-24 sm:py-32">
                 <div className="mx-auto max-w-7xl px-6 lg:px-8">
-                    <div className="mx-auto max-w-2xl lg:text-center">
+                    <ScrollFadeIn className="mx-auto max-w-2xl lg:text-center">
                         <h2 className="text-base font-semibold leading-7 text-accent">為什麼需要前期規劃？</h2>
                         <p className="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
                             新建物若不先規劃會遇到哪些問題？
@@ -65,8 +111,8 @@ export default async function NewBuildingsPage() {
                         <p className="mt-6 text-lg leading-8 text-gray-600">
                             太陽能系統不應是建築的「外掛」，而是建築的一部分。提前規劃能避免許多後續衍生的工程風險與責任歸屬問題。
                         </p>
-                    </div>
-                    <div className="mx-auto mt-16 max-w-2xl sm:mt-20 lg:mt-24 lg:max-w-4xl">
+                    </ScrollFadeIn>
+                    <ScrollFadeIn className="mx-auto mt-16 max-w-2xl sm:mt-20 lg:mt-24 lg:max-w-4xl" delay={0.08}>
                         <dl className="grid max-w-xl grid-cols-1 gap-x-8 gap-y-10 lg:max-w-none lg:grid-cols-2 lg:gap-y-16">
                             {[
                                 {
@@ -81,11 +127,7 @@ export default async function NewBuildingsPage() {
                                 {
                                     name: '防水責任的釐清',
                                     description: '若完工後才安裝太陽能，防水層一旦被太陽能廠商鑽開，原建商通常會宣告該區域失去防水保固。提前規劃能統一保固窗口，保障屋主權益。',
-                                    icon: (
-                                        <svg className="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" aria-hidden="true">
-                                            <path strokeLinecap="round" strokeLinejoin="round" d="M14.25 9.75v-4.5m0 4.5h4.5m-4.5 0l6-6m-3 18c-8.284 0-15-6.716-15-15V4.5A2.25 2.25 0 014.5 2.25h1.372c.516 0 .966.351 1.091.852l1.106 4.423c.11.44-.054.902-.417 1.173l-1.293.97a1.062 1.062 0 00-.38 1.21 12.035 12.035 0 007.143 7.143c.441.162.928-.004 1.21-.38l.97-1.293a1.125 1.125 0 011.173-.417l4.423 1.106c.5.125.852.575.852 1.091V19.5a2.25 2.25 0 01-2.25 2.25h-2.25z" />
-                                        </svg>
-                                    ),
+                                    icon: <Droplet className="h-6 w-6 text-white" aria-hidden="true" />,
                                 },
                                 {
                                     name: '接地值的科學性',
@@ -117,107 +159,80 @@ export default async function NewBuildingsPage() {
                                 </div>
                             ))}
                         </dl>
+                    </ScrollFadeIn>
+
+                    <div className="mx-auto mt-20 max-w-6xl">
+                        <div className="max-w-3xl">
+                            <ScrollFadeIn>
+                                <h3 className="text-base font-semibold leading-7 text-accent">新建物太陽能屋頂</h3>
+                                <p className="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+                                    新建物太陽能導入階段流程
+                                </p>
+                                <p className="mt-6 text-lg leading-8 text-gray-600">
+                                    吉陽能源從建物設計初期就進場協作，把太陽能電廠、防水、接地、結構與維運一起規劃，讓光電系統成為建築的一部分。
+                                </p>
+                            </ScrollFadeIn>
+                        </div>
+
+                        <div className="mt-10 grid gap-6 md:grid-cols-2">
+                            {integrationStages.map((stage, index) => (
+                                <ScrollFadeIn
+                                    key={stage.step}
+                                    className="group grid overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-xl sm:grid-cols-[0.9fr_1.1fr]"
+                                    delay={index * 0.06}
+                                >
+                                    <div className="aspect-[4/3] overflow-hidden bg-gray-100 sm:aspect-auto">
+                                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                                        <img
+                                            src={stage.image}
+                                            alt={stage.title}
+                                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                        />
+                                    </div>
+                                    <div className="p-6">
+                                        <div className="flex items-center gap-3">
+                                            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-white transition-colors duration-300 group-hover:bg-accent">
+                                                <stage.icon className="h-5 w-5" />
+                                            </div>
+                                            <span className="text-sm font-semibold text-accent transition-transform duration-300 group-hover:translate-x-1">{stage.step}</span>
+                                        </div>
+                                        <h4 className="mt-5 text-xl font-bold text-gray-900">{stage.title}</h4>
+                                        <p className="mt-3 text-base leading-7 text-gray-600">{stage.description}</p>
+                                    </div>
+                                </ScrollFadeIn>
+                            ))}
+                        </div>
                     </div>
+                    <ScrollFadeIn>
+                        <NewBuildingNotes />
+                    </ScrollFadeIn>
                 </div>
             </div>
 
             {/* Articles Section */}
-            <ArticleGrid
-                articles={displayArticles}
-                title="新建物相關專欄"
-                className="bg-white"
-            />
+            <ScrollFadeIn>
+                <ArticleGrid
+                    articles={displayArticles}
+                    title="新建物相關專欄"
+                    className="bg-white"
+                />
+            </ScrollFadeIn>
 
             {/* Videos Section */}
-            <VideoGrid
-                videos={displayVideos}
-                title="影音介紹"
-            />
+            <ScrollFadeIn>
+                <VideoGrid
+                    videos={displayVideos}
+                    title="影音介紹"
+                />
+            </ScrollFadeIn>
 
             {/* Clients Section */}
-            <div className="py-16 bg-slate-50">
-                <div className="mx-auto max-w-7xl px-6 lg:px-8">
-                    <h2 className="text-center text-lg font-semibold leading-8 text-gray-900 mb-8">
-                        合作過客戶
-                    </h2>
-                    <div className="mx-auto grid max-w-lg grid-cols-2 gap-x-8 gap-y-12 sm:max-w-xl sm:grid-cols-2 lg:mx-0 lg:max-w-none lg:grid-cols-4">
-                        {/* 建設公司 */}
-                        <div className="flex flex-col items-center">
-                            <h3 className="text-sm font-semibold tracking-wider text-gray-500 uppercase mb-6">
-                                建設公司
-                            </h3>
-                            <div className="flex flex-col gap-8 justify-start h-full items-center">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img
-                                    className="max-h-12 w-auto object-contain"
-                                    src="/images/clients/banmutang.png"
-                                    alt="半畝塘"
-                                />
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img
-                                    className="max-h-16 w-auto object-contain"
-                                    src="/images/clients/lishin.png"
-                                    alt="力信建設"
-                                />
-                            </div>
-                        </div>
-
-                        {/* 建築師 */}
-                        <div className="flex flex-col items-center">
-                            <h3 className="text-sm font-semibold tracking-wider text-gray-500 uppercase mb-6">
-                                建築師
-                            </h3>
-                            <div className="flex flex-col gap-8 justify-start h-full items-center">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img
-                                    className="max-h-16 w-auto object-contain"
-                                    src="/images/clients/baf.png"
-                                    alt="九典聯合建築師事務所"
-                                />
-                            </div>
-                        </div>
-
-                        {/* 營造廠 */}
-                        <div className="flex flex-col items-center">
-                            <h3 className="text-sm font-semibold tracking-wider text-gray-500 uppercase mb-6">
-                                營造廠
-                            </h3>
-                            <div className="flex flex-col gap-8 justify-start h-full items-center">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img
-                                    className="max-h-12 w-auto object-contain"
-                                    src="/images/clients/ctci.png"
-                                    alt="CTCI 中鼎集團"
-                                />
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img
-                                    className="max-h-16 w-auto object-contain"
-                                    src="/images/clients/fortune.png"
-                                    alt="福清營造"
-                                />
-                            </div>
-                        </div>
-
-                        {/* 起造人 */}
-                        <div className="flex flex-col items-center">
-                            <h3 className="text-sm font-semibold tracking-wider text-gray-500 uppercase mb-6">
-                                起造人
-                            </h3>
-                            <div className="flex flex-col gap-8 justify-start h-full items-center">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img
-                                    className="max-h-12 w-auto object-contain"
-                                    src="/images/clients/novatek.png"
-                                    alt="NOVATEK 聯詠科技"
-                                />
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <ScrollFadeIn>
+                <ClientLogoMarquee />
+            </ScrollFadeIn>
 
             {/* Case Studies Section */}
-            <div id="cases">
+            <ScrollFadeIn id="cases">
                 <div className="py-12 text-center">
                     <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
                         精選個案說明
@@ -227,16 +242,20 @@ export default async function NewBuildingsPage() {
                     </p>
                 </div>
                 <CaseStudyList cases={newBuildingCases} />
-            </div>
+            </ScrollFadeIn>
 
             {/* Track Records Section */}
-            <TrackRecordGallery
-                records={newBuildingRecords}
-                title="相關工程實績"
-            />
+            <ScrollFadeIn>
+                <TrackRecordGallery
+                    records={newBuildingRecords}
+                    title="相關工程實績"
+                />
+            </ScrollFadeIn>
 
             {/* Assessment Form */}
-            <AssessmentForm type="new" />
+            <ScrollFadeIn>
+                <AssessmentForm type="new" />
+            </ScrollFadeIn>
         </div>
     );
 }
