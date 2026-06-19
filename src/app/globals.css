@@ -17,8 +17,8 @@
   --color-muted: hsl(210, 40%, 96.1%);
   --color-muted-foreground: hsl(215, 16%, 47%);
 
-  --font-sans: var(--font-inter);
-  --font-heading: var(--font-outfit);
+  --font-sans: Arial, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-heading: Arial, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
 }
 
 :root {

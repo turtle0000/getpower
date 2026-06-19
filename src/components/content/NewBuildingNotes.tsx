@@ -4,7 +4,17 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Minus, Plus } from "lucide-react";
 
-const notes = [
+type NoteContent = {
+    heading?: string;
+    body: string;
+};
+
+type Note = {
+    title: string;
+    content: NoteContent[];
+};
+
+const notes: Note[] = [
     {
         title: "1. 建照型態的差別",
         content: [
