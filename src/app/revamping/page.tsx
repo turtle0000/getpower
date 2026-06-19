@@ -7,8 +7,39 @@ import { CaseStudyList } from "@/components/content/CaseStudyList";
 import { AssessmentForm } from "@/components/forms/AssessmentForm";
 import { RevampingBenefits } from "@/components/content/RevampingBenefits";
 import { RevampingNeedComparison } from "@/components/content/RevampingNeedComparison";
+import { RevampingProcess } from "@/components/content/RevampingProcess";
+import { RevampingFAQ } from "@/components/content/RevampingFAQ";
+import { ScrollFadeIn } from "@/components/ui/ScrollFadeIn";
 
-import { CheckCircle2 } from "lucide-react";
+import { AlertTriangle, CalendarClock, CloudSun, Factory, LineChart } from "lucide-react";
+
+const revampingSignals = [
+    {
+        title: "超過 10 年的案場",
+        description: "進入模組老化與設備汰換的關鍵觀察期。",
+        icon: CalendarClock,
+    },
+    {
+        title: "使用早期薄膜模組",
+        description: "效率與現代高效模組落差大，屋頂仍有增容潛力。",
+        icon: Factory,
+    },
+    {
+        title: "發電衰減超過合理曲線",
+        description: "若不是每年緩慢衰退，就需要檢查是否有異常故障。",
+        icon: LineChart,
+    },
+    {
+        title: "屋頂結構老舊鏽蝕",
+        description: "支架、浪板與防水層需一起評估，避免後續安全風險。",
+        icon: AlertTriangle,
+    },
+    {
+        title: "有遮蔭或污染問題",
+        description: "遮陰、髒污與熱點會加速模組老化並拉低發電表現。",
+        icon: CloudSun,
+    },
+];
 
 export default async function RevampingPage() {
     const allVideos = await getVideos();
@@ -25,68 +56,93 @@ export default async function RevampingPage() {
     return (
         <div className="bg-white">
             {/* Hero Section */}
-            <div className="relative isolate overflow-hidden bg-primary px-6 pt-14 pb-16 lg:px-8">
-                <div className="absolute inset-0 -z-10 bg-black/20"></div>
-                <div className="mx-auto max-w-2xl py-20 sm:py-32 lg:py-40 text-center">
-                    <h1 className="text-4xl font-bold tracking-tight text-white sm:text-6xl">
-                        太陽能模組舊換新 (Repowering)
-                    </h1>
-                    <p className="mt-6 text-lg leading-8 text-gray-200">
-                        不只是修復，而是容量翻倍的投資升級。
-                        <br />
-                        您的屋頂，是否正以十年前的技術在跑現在的電價？
-                    </p>
-                    <div className="mt-10 flex items-center justify-center gap-x-6">
-                        <a
-                            href="#assessment-form"
-                            className="rounded-md bg-accent px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-yellow-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                        >
-                            立即免費評估
-                        </a>
-                        <a href="#improvement-cases" className="text-sm font-semibold leading-6 text-white hover:text-accent transition-colors">
-                            查看改善案例 <span aria-hidden="true">→</span>
-                        </a>
+            <div className="relative isolate overflow-hidden bg-primary px-6 py-12 sm:py-16 lg:px-8 lg:py-20">
+                <div className="absolute inset-0 -z-20">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                        src="/uploads/1771149608578_LINE_ALBUM_新模組空拍_260215_1.jpg"
+                        alt="太陽能模組舊換新案場空拍"
+                        className="h-full w-full object-cover animate-hero-slow-zoom"
+                    />
+                </div>
+                <div className="absolute inset-0 -z-10 bg-primary/45"></div>
+                <div className="absolute inset-0 -z-10 bg-gradient-to-r from-primary/90 via-primary/50 to-primary/10"></div>
+                <div className="mx-auto max-w-7xl">
+                    <div className="max-w-3xl py-6 text-left sm:py-10 lg:py-14">
+                        <p className="text-base font-semibold leading-7 text-accent">Repowering 舊換新</p>
+                        <h1 className="mt-3 text-4xl font-bold tracking-tight text-white sm:text-6xl">
+                            太陽能模組舊換新
+                        </h1>
+                        <p className="mt-6 max-w-2xl text-lg leading-8 text-gray-200">
+                            不只是修復，而是容量翻倍的投資升級。
+                            您的屋頂，是否正以十年前的技術在跑現在的電價？
+                        </p>
+                        <div className="mt-10 flex flex-wrap items-center gap-4">
+                            <a
+                                href="#assessment-form"
+                                className="rounded-md bg-accent px-4 py-3 text-sm font-semibold text-white shadow-sm hover:bg-yellow-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                            >
+                                立即免費評估
+                            </a>
+                            <a href="#improvement-cases" className="text-sm font-semibold leading-6 text-white hover:text-accent transition-colors">
+                                查看改善案例 <span aria-hidden="true">→</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
 
             {/* Benefits Section */}
-            <RevampingBenefits />
+            <ScrollFadeIn>
+                <RevampingBenefits />
+            </ScrollFadeIn>
 
             {/* Comparison Section */}
-            <RevampingNeedComparison />
+            <ScrollFadeIn>
+                <RevampingNeedComparison />
+            </ScrollFadeIn>
 
 
 
             {/* Conditions Checklist Section */}
-            <div className="bg-white py-24 sm:py-32">
-                <div className="mx-auto max-w-7xl px-6 lg:px-8">
-                    <div className="mx-auto max-w-2xl lg:mx-0">
-                        <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-                            什麼時候該評估舊換新？
-                        </h2>
-                        <p className="mt-6 text-lg leading-8 text-gray-600">
-                            如果您的案場符合以下任一條件，建議立即進行專業檢測：
-                        </p>
-                    </div>
-                    <div className="mx-auto mt-10 max-w-2xl lg:mx-0 lg:max-w-none">
-                        <dl className="grid grid-cols-1 gap-x-8 gap-y-16 lg:grid-cols-3">
-                            {[
-                                "超過 10 年的案場",
-                                "使用早期薄膜模組",
-                                "發電衰減超過合理曲線",
-                                "屋頂結構老舊鏽蝕",
-                                "有遮蔭或污染問題"
-                            ].map((feature) => (
-                                <div key={feature} className="flex gap-x-3">
-                                    <CheckCircle2 className="h-7 w-5 flex-none text-accent" aria-hidden="true" />
-                                    <div className="text-base font-semibold leading-7 text-gray-900">{feature}</div>
-                                </div>
-                            ))}
-                        </dl>
+            <ScrollFadeIn>
+                <div className="bg-white py-24 sm:py-32">
+                    <div className="mx-auto max-w-7xl px-6 lg:px-8">
+                        <div className="mx-auto max-w-2xl lg:mx-0">
+                            <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+                                什麼時候該評估舊換新？
+                            </h2>
+                            <p className="mt-6 text-lg leading-8 text-gray-600">
+                                如果您的案場符合以下任一條件，建議立即進行專業檢測：
+                            </p>
+                        </div>
+                        <div className="mx-auto mt-12 max-w-2xl lg:mx-0 lg:max-w-none">
+                            <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+                                {revampingSignals.map((feature) => (
+                                    <div
+                                        key={feature.title}
+                                        className="group rounded-lg border border-gray-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:bg-orange-50/50 hover:shadow-lg"
+                                    >
+                                        <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary text-white transition-colors duration-300 group-hover:bg-accent">
+                                            <feature.icon className="h-6 w-6" aria-hidden="true" />
+                                        </div>
+                                        <dt className="mt-5 text-base font-bold leading-7 text-gray-950">
+                                            {feature.title}
+                                        </dt>
+                                        <dd className="mt-3 text-sm leading-6 text-gray-600">
+                                            {feature.description}
+                                        </dd>
+                                    </div>
+                                ))}
+                            </dl>
+                        </div>
                     </div>
                 </div>
-            </div>
+            </ScrollFadeIn>
+
+            <ScrollFadeIn>
+                <RevampingProcess />
+            </ScrollFadeIn>
 
 
             {/* Case Studies Section (Text) */}
@@ -113,6 +169,10 @@ export default async function RevampingPage() {
                 records={revampingRecords}
                 title="相關工程實績"
             />
+
+            <ScrollFadeIn>
+                <RevampingFAQ />
+            </ScrollFadeIn>
 
             {/* Assessment Form */}
             <AssessmentForm type="revamp" />

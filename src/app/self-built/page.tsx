@@ -7,7 +7,7 @@ import { getArticles } from "@/app/actions/articleActions";
 import { ArticleGrid } from "@/components/content/ArticleGrid";
 import { getVideos } from "@/app/actions/videoActions";
 import { VideoGrid } from "@/components/content/VideoGrid";
-import { ShieldCheck, Settings, TrendingUp } from "lucide-react";
+import { Settings, TrendingUp } from "lucide-react";
 
 export default async function SelfBuiltPage() {
     const allCases = await getCases();
@@ -24,26 +24,38 @@ export default async function SelfBuiltPage() {
 
     return (
         <div className="bg-white">
-            <div className="relative isolate overflow-hidden bg-primary px-6 pt-14 pb-16 lg:px-8">
-                <div className="absolute inset-0 -z-10 bg-black/20"></div>
-                <div className="mx-auto max-w-2xl py-20 sm:py-32 lg:py-40 text-center">
-                    <h1 className="text-4xl font-bold tracking-tight text-white sm:text-6xl">
+            <div className="relative isolate overflow-hidden bg-primary px-6 py-12 sm:py-16 lg:px-8 lg:py-20">
+                <div className="absolute inset-0 -z-20">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                        src="/uploads/1771149613024_LINE_ALBUM_灃輝三期空拍_260215_1.jpg"
+                        alt="自建電廠與出租屋頂太陽能案場"
+                        className="h-full w-full object-cover animate-hero-slow-zoom"
+                    />
+                </div>
+                <div className="absolute inset-0 -z-10 bg-primary/45"></div>
+                <div className="absolute inset-0 -z-10 bg-gradient-to-r from-primary/90 via-primary/50 to-primary/10"></div>
+                <div className="mx-auto max-w-7xl">
+                    <div className="max-w-3xl py-6 text-left sm:py-10 lg:py-14">
+                    <p className="text-base font-semibold leading-7 text-accent">屋頂資產活化方案</p>
+                    <h1 className="mt-3 text-4xl font-bold tracking-tight text-white sm:text-6xl">
                         自建電廠 / 出租屋頂
                     </h1>
-                    <p className="mt-6 text-lg leading-8 text-gray-200">
+                    <p className="mt-6 max-w-2xl text-lg leading-8 text-gray-200">
                         無論是想自行投資太陽能電廠賺取20年穩定收益，或是閒置屋頂出租坐收租金，
                         吉陽能源都是您最值得信賴的合作夥伴。
                     </p>
-                    <div className="mt-10 flex items-center justify-center gap-x-6">
+                    <div className="mt-10 flex flex-wrap items-center gap-4">
                         <a
                             href="#assessment-form"
-                            className="rounded-md bg-accent px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-yellow-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                            className="rounded-md bg-accent px-4 py-3 text-sm font-semibold text-white shadow-sm hover:bg-yellow-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                         >
                             免費評估試算
                         </a>
                         <a href="#cases" className="text-sm font-semibold leading-6 text-white hover:text-accent transition-colors">
                             查看成功案例 <span aria-hidden="true">→</span>
                         </a>
+                    </div>
                     </div>
                 </div>
             </div>

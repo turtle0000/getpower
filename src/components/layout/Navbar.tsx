@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { Menu, X, Sun } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navigation = [
@@ -23,11 +24,14 @@ export function Navbar() {
             <nav className="mx-auto flex max-w-7xl items-center justify-between p-4 lg:px-8" aria-label="Global">
                 <div className="flex lg:flex-1">
                     <Link href="/" className="-m-1.5 p-1.5 flex items-center gap-2">
-                        <div className="relative h-12 w-auto">
-                            <img
-                                src="/logo-new.svg"
-                                alt="GetPower New Logo"
-                                className="h-full w-auto object-contain"
+                        <div className="relative h-12 w-[150px]">
+                            <Image
+                                src="/logo-getpower-new.png"
+                                alt="吉陽能源"
+                                width={2500}
+                                height={625}
+                                className="h-full w-full object-contain"
+                                priority
                             />
                         </div>
                     </Link>

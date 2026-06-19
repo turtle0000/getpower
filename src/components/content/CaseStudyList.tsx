@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { CaseStudy } from "@/types";
 import { cn } from "@/lib/utils";
-import { PlayCircle, Image as ImageIcon } from "lucide-react";
+import { PlayCircle } from "lucide-react";
 
 interface CaseStudyListProps {
     cases: CaseStudy[];
@@ -15,6 +15,15 @@ const getYouTubeId = (url: string) => {
     const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
     const match = url.match(regExp);
     return (match && match[2].length === 11) ? match[2] : null;
+};
+
+const getNumberedItems = (text: string) => {
+    const items = [...text.matchAll(/(?:^|\s)(\d+)\.\s*([\s\S]*?)(?=\s+\d+\.|$)/g)]
+        .sort((a, b) => Number(a[1]) - Number(b[1]))
+        .map((match) => match[2].trim())
+        .filter(Boolean);
+
+    return items.length > 1 ? items : null;
 };
 
 export function CaseStudyList({ cases, className }: CaseStudyListProps) {
@@ -36,6 +45,7 @@ function CaseStudyCard({ project, index }: { project: CaseStudy; index: number }
 
     const videoId = project.youtubeUrl ? getYouTubeId(project.youtubeUrl) : null;
     const videoThumbnail = videoId ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg` : null;
+    const resultItems = getNumberedItems(project.result);
 
     return (
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
@@ -134,7 +144,17 @@ function CaseStudyCard({ project, index }: { project: CaseStudy; index: number }
                         </div>
                         <div>
                             <h4 className="font-semibold text-gray-900 inline">成果：</h4>
-                            <p>{project.result}</p>
+                            {resultItems ? (
+                                <ol className="mt-2 list-decimal space-y-2 pl-5">
+                                    {resultItems.map((item) => (
+                                        <li key={item} className="pl-1">
+                                            {item}
+                                        </li>
+                                    ))}
+                                </ol>
+                            ) : (
+                                <p>{project.result}</p>
+                            )}
                         </div>
                     </div>
 

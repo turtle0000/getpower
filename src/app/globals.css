@@ -71,3 +71,45 @@ h6 {
 .rich-text-content p {
   margin-bottom: 1rem !important;
 }
+
+@keyframes logo-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes hero-slow-zoom {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.08);
+  }
+}
+
+.animate-logo-marquee {
+  animation: logo-marquee 34s linear infinite;
+}
+
+.animate-hero-slow-zoom {
+  animation: hero-slow-zoom 12s ease-out forwards;
+  transform-origin: center center;
+}
+
+.animate-logo-marquee-reverse {
+  animation: logo-marquee 38s linear infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .animate-logo-marquee,
+  .animate-logo-marquee-reverse,
+  .animate-hero-slow-zoom {
+    animation: none;
+  }
+}

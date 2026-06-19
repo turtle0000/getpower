@@ -23,27 +23,39 @@ export default async function SpecialProjectsPage() {
 
     return (
         <div className="bg-white">
-            <div className="relative isolate overflow-hidden bg-primary px-6 pt-14 pb-16 lg:px-8">
-                <div className="absolute inset-0 -z-10 bg-black/20"></div>
-                <div className="mx-auto max-w-2xl py-20 sm:py-32 lg:py-40 text-center">
-                    <h1 className="text-4xl font-bold tracking-tight text-white sm:text-6xl">
-                        創新太陽能應用
-                    </h1>
-                    <p className="mt-6 text-lg leading-8 text-gray-200">
-                        打破空間限制，極大化發電潛力。
-                        <br />
-                        當傳統屋頂空間逐漸飽和，我們提供更多元、靈活的特殊型解決方案，讓「發電」與「空間利用」達到完美平衡。
-                    </p>
-                    <div className="mt-10 flex items-center justify-center gap-x-6">
-                        <a
-                            href="#assessment-form"
-                            className="rounded-md bg-accent px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-yellow-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                        >
-                            專案諮詢
-                        </a>
-                        <a href="#features" className="text-sm font-semibold leading-6 text-white hover:text-accent transition-colors">
-                            查看解決方案 <span aria-hidden="true">→</span>
-                        </a>
+            <div className="relative isolate overflow-hidden bg-primary px-6 py-12 sm:py-16 lg:px-8 lg:py-20">
+                <div className="absolute inset-0 -z-20">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                        src="/uploads/1771730027633_LINE_ALBUM_完工空拍_260222_1.jpg"
+                        alt="創新太陽能特殊應用案場"
+                        className="h-full w-full object-cover animate-hero-slow-zoom"
+                    />
+                </div>
+                <div className="absolute inset-0 -z-10 bg-primary/45"></div>
+                <div className="absolute inset-0 -z-10 bg-gradient-to-r from-primary/90 via-primary/50 to-primary/10"></div>
+                <div className="mx-auto max-w-7xl">
+                    <div className="max-w-3xl py-6 text-left sm:py-10 lg:py-14">
+                        <p className="text-base font-semibold leading-7 text-accent">Special Solar Solutions</p>
+                        <h1 className="mt-3 text-4xl font-bold tracking-tight text-white sm:text-6xl">
+                            創新太陽能應用
+                        </h1>
+                        <p className="mt-6 max-w-2xl text-lg leading-8 text-gray-200">
+                            打破空間限制，極大化發電潛力。
+                            <br />
+                            當傳統屋頂空間逐漸飽和，我們提供更多元、靈活的特殊型解決方案，讓「發電」與「空間利用」達到完美平衡。
+                        </p>
+                        <div className="mt-10 flex flex-wrap items-center gap-4">
+                            <a
+                                href="#assessment-form"
+                                className="rounded-md bg-accent px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-yellow-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                            >
+                                專案諮詢
+                            </a>
+                            <a href="#features" className="text-sm font-semibold leading-6 text-white hover:text-accent transition-colors">
+                                查看解決方案 <span aria-hidden="true">→</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -163,26 +175,63 @@ export default async function SpecialProjectsPage() {
                             為什麼創新太陽能會成為趨勢？
                         </h2>
                         <p className="text-lg text-gray-600 mb-12">
-                            當傳統追求高 CP 值的標準案場逐漸飽和，市場開始長出新型態。「創新太陽能」不再是實驗性的產物，而是解決市場痛點的必要方案。
+                            當傳統追求高 CP 值的標準案場逐漸飽和，市場開始長出新型態。「創新太陽能」不再是實驗性的產物，而是解決市場痛點的解決方案。
                         </p>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-                        <div className="bg-white p-8 rounded-xl shadow-sm">
-                            <div className="text-4xl font-bold text-primary mb-4">01</div>
-                            <h3 className="text-xl font-bold text-gray-900 mb-2">傳統場域飽和</h3>
-                            <p className="text-gray-600">容易施作的屋頂與土地日益稀缺，必須向立體空間或特殊載具發展。</p>
-                        </div>
-                        <div className="bg-white p-8 rounded-xl shadow-sm">
-                            <div className="text-4xl font-bold text-primary mb-4">02</div>
-                            <h3 className="text-xl font-bold text-gray-900 mb-2">技術突破</h3>
-                            <p className="text-gray-600">模組輕量化、雙面發電效率提升，讓過去「不能裝」的地方變得可行。</p>
-                        </div>
-                        <div className="bg-white p-8 rounded-xl shadow-sm">
-                            <div className="text-4xl font-bold text-primary mb-4">03</div>
-                            <h3 className="text-xl font-bold text-gray-900 mb-2">用電需求多元</h3>
-                            <p className="text-gray-600">從防災臨時用電到 ESG 建築整合，能源需求不再單一，解決方案也必須多元。</p>
-                        </div>
+                    <div className="flex flex-col overflow-hidden rounded-lg shadow-xl md:h-[560px] md:flex-row">
+                        {[
+                            {
+                                number: "01",
+                                title: "傳統場域飽和",
+                                description: "容易施作的屋頂與土地日益稀缺，必須向立體空間或特殊載具發展。",
+                                image: "/uploads/1771740396815_LINE_ALBUM_空拍_260222_1.jpg",
+                            },
+                            {
+                                number: "02",
+                                title: "技術創新突破",
+                                description: "模組輕量化、雙面發電效率提升，讓過去「不能裝」的地方變得可行。",
+                                image: "/uploads/1771730027633_LINE_ALBUM_完工空拍_260222_1.jpg",
+                            },
+                            {
+                                number: "03",
+                                title: "用電需求多元",
+                                description: "從防災臨時用電到 ESG 建築整合，能源需求不再單一，解決方案也必須多元。",
+                                image: "/uploads/1771728656122_LINE_ALBUM_台南-工研院無人商店_260222_1.jpg",
+                            },
+                        ].map((trend) => (
+                            <article
+                                key={trend.number}
+                                className="group relative h-80 min-w-0 overflow-hidden bg-primary md:h-full md:flex-1"
+                            >
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img
+                                    src={trend.image}
+                                    alt={trend.title}
+                                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/30 to-black/10" />
+                                <div className="absolute inset-x-0 bottom-0 p-7 text-left text-white sm:p-9">
+                                    <div className="mb-4 flex items-center gap-4">
+                                        <span className="h-px w-10 bg-accent" />
+                                        <span className="text-sm font-semibold tracking-[0.18em] text-accent">
+                                            TREND
+                                        </span>
+                                    </div>
+                                    <div className="flex items-end justify-between gap-5">
+                                        <h3 className="text-3xl font-bold leading-tight tracking-normal sm:text-4xl">
+                                            {trend.title}
+                                        </h3>
+                                        <span className="pb-1 text-lg font-semibold text-white/90">
+                                            {trend.number}
+                                        </span>
+                                    </div>
+                                    <p className="mt-5 max-w-md text-base leading-7 text-gray-100">
+                                        {trend.description}
+                                    </p>
+                                </div>
+                            </article>
+                        ))}
                     </div>
 
                     <div className="mt-16 text-center border-t border-gray-200 pt-12">
