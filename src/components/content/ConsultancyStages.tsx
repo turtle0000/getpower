@@ -93,9 +93,17 @@ export function ConsultancyStages() {
                                 onPointerDown={(event) => selectStage(index, event.currentTarget)}
                                 onFocus={(event) => selectStage(index, event.currentTarget)}
                                 onClick={(event) => selectStage(index, event.currentTarget)}
-                                className="group min-w-[68vw] snap-center text-center focus-visible:outline-none sm:min-w-[48vw] md:min-w-0"
+                                className="group relative min-w-[68vw] snap-center text-center focus-visible:outline-none sm:min-w-[48vw] md:min-w-0"
                                 aria-pressed={isActive}
                             >
+                                {index < stages.length - 1 && (
+                                    <span
+                                        aria-hidden="true"
+                                        className="pointer-events-none absolute top-[95px] left-[calc(50%+98px)] z-0 hidden h-px w-[calc(100%+1rem-196px)] bg-orange-200 md:top-[75px] md:left-[calc(50%+78px)] md:block md:w-[calc(100%+1rem-156px)] lg:top-[84px] lg:left-[calc(50%+86px)] lg:w-[calc(100%+1rem-172px)]"
+                                    >
+                                        <span className="absolute right-0 top-1/2 h-2.5 w-2.5 -translate-y-1/2 rotate-45 border-r border-t border-orange-300" />
+                                    </span>
+                                )}
                                 <motion.div
                                     animate={{
                                         scale: isActive ? 1.06 : 1,
@@ -104,7 +112,7 @@ export function ConsultancyStages() {
                                             : "0 0 0 1px rgba(249,115,22,.28)",
                                     }}
                                     transition={{ duration: 0.3, ease: "easeOut" }}
-                                    className="mx-auto flex aspect-square w-full max-w-[190px] items-center justify-center rounded-full bg-orange-50/40 sm:max-w-[210px] md:max-w-[150px] lg:max-w-[168px]"
+                                    className="relative z-10 mx-auto flex aspect-square w-full max-w-[190px] items-center justify-center rounded-full bg-orange-50/40 sm:max-w-[210px] md:max-w-[150px] lg:max-w-[168px]"
                                 >
                                     <stage.icon
                                         className={`h-16 w-16 transition-colors duration-300 sm:h-20 sm:w-20 md:h-[58px] md:w-[58px] lg:h-16 lg:w-16 ${
