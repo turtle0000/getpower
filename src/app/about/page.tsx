@@ -1,4 +1,26 @@
 import Link from "next/link";
+import { Globe2, Handshake, Medal } from "lucide-react";
+
+const missionItems = [
+    {
+        title: "卓越口碑",
+        subtitle: "Reputation",
+        description: "持續透過口碑行銷拓展生意，目標 50% 以上舊客戶願意推薦新客戶，建立長久的信任關係。",
+        icon: Handshake,
+    },
+    {
+        title: "台灣第一",
+        subtitle: "Taiwan's No.1",
+        description: "致力於成為台灣最專業的能源轉型領導者，以創新服務與卓越品質，樹立業界標竿，與國際標準接軌。",
+        icon: Medal,
+    },
+    {
+        title: "佈局全球",
+        subtitle: "Global Reach",
+        description: "將台灣的成功經驗推廣至海外，成為具備國際競爭力的能源品牌，實現 Power the world 的願景。",
+        icon: Globe2,
+    },
+];
 
 export default function AboutPage() {
     return (
@@ -34,33 +56,49 @@ export default function AboutPage() {
                         </p>
                     </div>
 
-                    <div className="mx-auto mt-16 max-w-2xl sm:mt-20 lg:mt-24 lg:max-w-none">
-                        <dl className="grid max-w-xl grid-cols-1 gap-x-8 gap-y-16 lg:max-w-none lg:grid-cols-3">
-                            <div className="flex flex-col items-center text-center">
-                                <dt className="text-xl font-semibold leading-7 text-gray-900 mb-4">
-                                    卓越口碑 (Reputation)
-                                </dt>
-                                <dd className="text-base leading-7 text-gray-600">
-                                    持續透過口碑行銷拓展生意，目標 50% 以上舊客戶願意推薦新客戶，建立長久的信任關係。
-                                </dd>
+                    <div className="mx-auto mt-16 max-w-6xl sm:mt-20">
+                        <div className="grid gap-5 lg:grid-cols-3">
+                            {missionItems.map((item, index) => (
+                                <div
+                                    key={item.title}
+                                    className="group relative overflow-hidden rounded-lg border border-orange-100 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-xl"
+                                >
+                                    <div className="absolute right-5 top-4 text-6xl font-bold leading-none text-orange-50 transition-colors duration-300 group-hover:text-orange-100">
+                                        {String(index + 1).padStart(2, "0")}
+                                    </div>
+                                    <div className="relative">
+                                        <div className="flex h-13 w-13 items-center justify-center rounded-lg bg-primary text-accent transition-colors duration-300 group-hover:bg-accent group-hover:text-white">
+                                            <item.icon className="h-7 w-7" aria-hidden="true" />
+                                        </div>
+                                        <p className="mt-8 text-xs font-bold uppercase tracking-[0.18em] text-accent">
+                                            {item.subtitle}
+                                        </p>
+                                        <h3 className="mt-2 text-2xl font-bold tracking-normal text-gray-950">
+                                            {item.title}
+                                        </h3>
+                                        <p className="mt-5 text-base leading-7 text-gray-600">
+                                            {item.description}
+                                        </p>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+
+                        <div className="mt-8 overflow-hidden rounded-lg bg-primary px-6 py-8 text-white shadow-lg sm:px-10">
+                            <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+                                <div>
+                                    <p className="text-sm font-semibold uppercase tracking-[0.18em] text-accent">
+                                        Mission Promise
+                                    </p>
+                                    <p className="mt-3 text-2xl font-bold tracking-normal sm:text-3xl">
+                                        從口碑出發，成為台灣標竿，再走向國際市場。
+                                    </p>
+                                </div>
+                                <p className="text-base leading-8 text-gray-200">
+                                    我們用專案品質累積信任，以電力顧問、太陽能工程與長期維運服務，陪企業把能源轉型從想法變成可落地、可持續的成果。
+                                </p>
                             </div>
-                            <div className="flex flex-col items-center text-center">
-                                <dt className="text-xl font-semibold leading-7 text-gray-900 mb-4">
-                                    台灣第一 (Taiwan's No.1)
-                                </dt>
-                                <dd className="text-base leading-7 text-gray-600">
-                                    致力於成為台灣最專業的能源轉型領導者，以創新服務與卓越品質，樹立業界標竿，與國際標準接軌。
-                                </dd>
-                            </div>
-                            <div className="flex flex-col items-center text-center">
-                                <dt className="text-xl font-semibold leading-7 text-gray-900 mb-4">
-                                    佈局全球 (Global Reach)
-                                </dt>
-                                <dd className="text-base leading-7 text-gray-600">
-                                    將台灣的成功經驗推廣至海外，成為具備國際競爭力的能源品牌，實現 Power the world 的願景。
-                                </dd>
-                            </div>
-                        </dl>
+                        </div>
                     </div>
                 </div>
             </div>
