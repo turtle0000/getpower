@@ -7,6 +7,7 @@ import { VideoGrid } from "@/components/content/VideoGrid";
 import { CaseStudyList } from "@/components/content/CaseStudyList";
 import { TrackRecordGallery } from "@/components/content/TrackRecordGallery";
 import { NewBuildingNotes } from "@/components/content/NewBuildingNotes";
+import { NewBuildingValueApplications } from "@/components/content/NewBuildingValueApplications";
 import { ClientLogoMarquee } from "@/components/content/ClientLogoMarquee";
 import { AssessmentForm } from "@/components/forms/AssessmentForm";
 import { ScrollFadeIn } from "@/components/ui/ScrollFadeIn";
@@ -205,6 +206,9 @@ export default async function NewBuildingsPage() {
                     </div>
                     <ScrollFadeIn>
                         <NewBuildingNotes />
+                    </ScrollFadeIn>
+                    <ScrollFadeIn>
+                        <NewBuildingValueApplications />
                     </ScrollFadeIn>
                 </div>
             </div>

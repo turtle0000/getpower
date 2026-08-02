@@ -12,8 +12,8 @@ export function Footer() {
                     <div className="space-y-8">
                         <Link href="/" className="-m-1.5 p-1.5 flex items-center gap-2">
                             <img
-                                src="/logo-white.svg"
-                                alt="GetPower New Logo"
+                                src="/logo-getpower-new.png"
+                                alt="吉陽能源"
                                 className="h-12 w-auto object-contain"
                             />
                         </Link>

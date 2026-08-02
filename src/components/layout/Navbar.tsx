@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -18,6 +19,7 @@ const navigation = [
 
 export function Navbar() {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const pathname = usePathname();
 
     return (
         <header className="bg-white border-b border-gray-100 sticky top-0 z-50">
@@ -51,15 +53,24 @@ export function Navbar() {
                     </button>
                 </div>
                 <div className="hidden lg:flex lg:gap-x-8">
-                    {navigation.map((item) => (
-                        <Link
-                            key={item.name}
-                            href={item.href}
-                            className="text-sm font-semibold leading-6 text-gray-900 hover:text-accent transition-colors"
-                        >
-                            {item.name}
-                        </Link>
-                    ))}
+                    {navigation.map((item) => {
+                        const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`);
+
+                        return (
+                            <Link
+                                key={item.name}
+                                href={item.href}
+                                className={cn(
+                                    "text-sm font-semibold leading-6 transition-colors",
+                                    isActive
+                                        ? "text-accent"
+                                        : "text-gray-900 hover:bg-orange-50 hover:text-accent"
+                                )}
+                            >
+                                {item.name}
+                            </Link>
+                        );
+                    })}
                 </div>
                 <div className="hidden lg:flex lg:flex-1 lg:justify-end">
                     <Link href="/contact" className="text-sm font-semibold leading-6 text-white bg-accent hover:bg-yellow-500 px-4 py-2 rounded-md transition-colors shadow-sm">
@@ -70,16 +81,25 @@ export function Navbar() {
             {/* Mobile menu */}
             <div className={cn("lg:hidden", mobileMenuOpen ? "block" : "hidden")}>
                 <div className="space-y-1 px-4 pb-3 pt-2">
-                    {navigation.map((item) => (
-                        <Link
-                            key={item.name}
-                            href={item.href}
-                            className="block rounded-md px-3 py-2 text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-accent"
-                            onClick={() => setMobileMenuOpen(false)}
-                        >
-                            {item.name}
-                        </Link>
-                    ))}
+                    {navigation.map((item) => {
+                        const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`);
+
+                        return (
+                            <Link
+                                key={item.name}
+                                href={item.href}
+                                className={cn(
+                                    "block rounded-md px-3 py-2 text-base font-medium transition-colors",
+                                    isActive
+                                        ? "bg-orange-50 text-accent"
+                                        : "text-gray-700 hover:bg-gray-50 hover:text-accent"
+                                )}
+                                onClick={() => setMobileMenuOpen(false)}
+                            >
+                                {item.name}
+                            </Link>
+                        );
+                    })}
                     <Link
                         href="/contact"
                         className="block rounded-md px-3 py-2 text-base font-medium text-accent hover:bg-gray-50"

@@ -1,24 +1,23 @@
 import Link from "next/link";
-import { Globe2, Handshake, Medal } from "lucide-react";
+import { AboutLocations } from "@/components/content/AboutLocations";
+import { AboutMilestones } from "@/components/content/AboutMilestones";
+import { ScrollFadeIn } from "@/components/ui/ScrollFadeIn";
 
 const missionItems = [
     {
         title: "卓越口碑",
         subtitle: "Reputation",
         description: "持續透過口碑行銷拓展生意，目標 50% 以上舊客戶願意推薦新客戶，建立長久的信任關係。",
-        icon: Handshake,
     },
     {
         title: "台灣第一",
         subtitle: "Taiwan's No.1",
         description: "致力於成為台灣最專業的能源轉型領導者，以創新服務與卓越品質，樹立業界標竿，與國際標準接軌。",
-        icon: Medal,
     },
     {
         title: "佈局全球",
         subtitle: "Global Reach",
         description: "將台灣的成功經驗推廣至海外，成為具備國際競爭力的能源品牌，實現 Power the world 的願景。",
-        icon: Globe2,
     },
 ];
 
@@ -26,17 +25,29 @@ export default function AboutPage() {
     return (
         <div className="bg-white">
             {/* Hero Section */}
-            <div className="relative isolate overflow-hidden bg-primary px-6 pt-14 pb-16 lg:px-8">
-                <div className="absolute inset-0 -z-10 bg-black/20"></div>
-                <div className="mx-auto max-w-7xl px-6 lg:px-8 py-20 sm:py-32 lg:py-40 text-center ">
-                    <div className="mx-auto max-w-2xl lg:mx-0 lg:max-w-none">
-                        <div className="mb-4 inline-flex items-center rounded-full bg-accent/10 px-3 py-1 text-sm font-semibold text-accent ring-1 ring-inset ring-accent/20">
-                            About Us
-                        </div>
-                        <h1 className="text-4xl font-bold tracking-tight text-white sm:text-6xl">
+            <div className="relative isolate overflow-hidden bg-primary px-6 py-12 sm:py-16 lg:px-8 lg:py-20">
+                <div className="absolute inset-0 -z-20">
+                    <video
+                        className="h-full w-full object-cover animate-hero-slow-zoom"
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        preload="metadata"
+                        aria-label="吉陽能源太陽能案場空拍影片"
+                    >
+                        <source src="/uploads/about-banner-dji-0156.mp4" type="video/mp4" />
+                    </video>
+                </div>
+                <div className="absolute inset-0 -z-10 bg-primary/50"></div>
+                <div className="absolute inset-0 -z-10 bg-gradient-to-r from-primary/95 via-primary/60 to-primary/15"></div>
+                <div className="mx-auto max-w-7xl">
+                    <div className="max-w-3xl py-6 text-left sm:py-10 lg:py-14">
+                        <p className="text-base font-semibold leading-7 text-accent">About Us</p>
+                        <h1 className="mt-3 text-4xl font-bold tracking-tight text-white sm:text-6xl">
                             Power the world with Giant Energy
                         </h1>
-                        <p className="mt-6 text-xl leading-8 text-gray-200">
+                        <p className="mt-6 max-w-2xl text-lg leading-8 text-gray-200">
                             我們致力於提供給世界更棒的能源解決方案。
                         </p>
                     </div>
@@ -46,7 +57,7 @@ export default function AboutPage() {
             {/* Vision / Mission Section */}
             <div className="bg-white py-24 sm:py-32">
                 <div className="mx-auto max-w-7xl px-6 lg:px-8">
-                    <div className="mx-auto max-w-2xl lg:text-center">
+                    <ScrollFadeIn className="mx-auto max-w-2xl lg:text-center">
                         <h2 className="text-base font-semibold leading-7 text-accent">Our Mission</h2>
                         <p className="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
                             成為您能源轉型途中的最佳夥伴
@@ -54,37 +65,43 @@ export default function AboutPage() {
                         <p className="mt-6 text-lg leading-8 text-gray-600">
                             吉陽能源不只是設備商，更是您的能源顧問。我們透過五大核心服務，將企業願景轉化為具體的實踐。
                         </p>
-                    </div>
+                    </ScrollFadeIn>
 
-                    <div className="mx-auto mt-16 max-w-6xl sm:mt-20">
-                        <div className="grid gap-5 lg:grid-cols-3">
+                    <div className="mx-auto mt-8 max-w-6xl sm:mt-10">
+                        <ScrollFadeIn className="scroll-shine relative overflow-hidden rounded-lg bg-white px-4 py-10 sm:px-8 lg:px-10 lg:py-14">
+                            <div className="relative z-10 mb-12 flex items-center justify-start">
+                                <h3 className="text-3xl font-bold tracking-normal text-accent sm:text-4xl">
+                                    吉陽能源核心優勢
+                                </h3>
+                            </div>
+                            <div className="relative z-10 grid gap-12 lg:grid-cols-3 lg:items-start">
                             {missionItems.map((item, index) => (
                                 <div
                                     key={item.title}
-                                    className="group relative overflow-hidden rounded-lg border border-orange-100 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-xl"
+                                    className={`group relative ${
+                                        index === 0 ? "lg:mt-0" : index === 1 ? "lg:mt-16" : "lg:mt-32"
+                                    }`}
                                 >
-                                    <div className="absolute right-5 top-4 text-6xl font-bold leading-none text-orange-50 transition-colors duration-300 group-hover:text-orange-100">
-                                        {String(index + 1).padStart(2, "0")}
-                                    </div>
                                     <div className="relative">
-                                        <div className="flex h-13 w-13 items-center justify-center rounded-lg bg-primary text-accent transition-colors duration-300 group-hover:bg-accent group-hover:text-white">
-                                            <item.icon className="h-7 w-7" aria-hidden="true" />
-                                        </div>
-                                        <p className="mt-8 text-xs font-bold uppercase tracking-[0.18em] text-accent">
-                                            {item.subtitle}
-                                        </p>
-                                        <h3 className="mt-2 text-2xl font-bold tracking-normal text-gray-950">
+                                        <h3 className="flex items-baseline gap-3 text-2xl font-bold tracking-normal text-accent sm:text-3xl">
+                                            <span className="text-3xl font-bold tracking-normal text-primary/30 sm:text-4xl">
+                                                {String(index + 1).padStart(2, "0")}
+                                            </span>
                                             {item.title}
                                         </h3>
-                                        <p className="mt-5 text-base leading-7 text-gray-600">
+                                        <p className="mt-2 text-xs font-bold uppercase tracking-[0.18em] text-accent/80">
+                                            {item.subtitle}
+                                        </p>
+                                        <p className="mt-5 max-w-sm text-base leading-8 text-gray-600">
                                             {item.description}
                                         </p>
                                     </div>
                                 </div>
                             ))}
-                        </div>
+                            </div>
+                        </ScrollFadeIn>
 
-                        <div className="mt-8 overflow-hidden rounded-lg bg-primary px-6 py-8 text-white shadow-lg sm:px-10">
+                        <ScrollFadeIn delay={0.05} className="mt-8 overflow-hidden rounded-lg bg-primary px-6 py-8 text-white shadow-lg sm:px-10">
                             <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
                                 <div>
                                     <p className="text-sm font-semibold uppercase tracking-[0.18em] text-accent">
@@ -98,7 +115,14 @@ export default function AboutPage() {
                                     我們用專案品質累積信任，以電力顧問、太陽能工程與長期維運服務，陪企業把能源轉型從想法變成可落地、可持續的成果。
                                 </p>
                             </div>
-                        </div>
+                        </ScrollFadeIn>
+
+                        <ScrollFadeIn>
+                            <AboutMilestones />
+                        </ScrollFadeIn>
+                        <ScrollFadeIn>
+                            <AboutLocations />
+                        </ScrollFadeIn>
                     </div>
                 </div>
             </div>
@@ -106,7 +130,7 @@ export default function AboutPage() {
             {/* Service & Context Integration (The Jiyang Approach) */}
             <div className="bg-slate-50 py-24 sm:py-32">
                 <div className="mx-auto max-w-7xl px-6 lg:px-8">
-                    <div className="mx-auto max-w-2xl lg:text-center mb-16">
+                    <ScrollFadeIn className="mx-auto mb-16 max-w-2xl lg:text-center">
                         <h2 className="text-base font-semibold leading-7 text-accent">Our Approach</h2>
                         <p className="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
                             以核心價值驅動全方位服務
@@ -114,9 +138,9 @@ export default function AboutPage() {
                         <p className="mt-4 text-lg text-gray-600">
                             我們的每一個服務項目，都深刻體現了吉陽的核心價值。
                         </p>
-                    </div>
+                    </ScrollFadeIn>
 
-                    <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+                    <ScrollFadeIn delay={0.05} className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
                         {/* Consultancy */}
                         <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
                             <div className="text-accent font-semibold mb-2">電力顧問 x 誠信透明</div>
@@ -170,14 +194,14 @@ export default function AboutPage() {
                                 我們相信人才是一切的根本。鼓勵內部持續進修、分享知識，讓每一位吉陽人都能在能源轉型的浪潮中不斷進化。
                             </p>
                         </div>
-                    </div>
+                    </ScrollFadeIn>
                 </div>
             </div>
 
             {/* Core Values Detail Section */}
             <div className="py-24 sm:py-32">
                 <div className="mx-auto max-w-7xl px-6 lg:px-8">
-                    <div className="mx-auto max-w-2xl lg:text-center mb-16">
+                    <ScrollFadeIn className="mx-auto mb-16 max-w-2xl lg:text-center">
                         <h2 className="text-base font-semibold leading-7 text-accent">Core Values</h2>
                         <p className="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
                             六大核心價值
@@ -185,8 +209,8 @@ export default function AboutPage() {
                         <p className="mt-4 text-lg text-gray-600">
                             這是吉陽人的DNA，指引我們在每一個專案中的決策與行為。
                         </p>
-                    </div>
-                    <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+                    </ScrollFadeIn>
+                    <ScrollFadeIn delay={0.05} className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
                         {[
                             {
                                 title: "誠信透明",
@@ -227,13 +251,13 @@ export default function AboutPage() {
                                 </p>
                             </div>
                         ))}
-                    </div>
+                    </ScrollFadeIn>
                 </div>
             </div>
 
             {/* CTA */}
             <div className="bg-primary py-16 sm:py-24">
-                <div className="mx-auto max-w-7xl px-6 lg:px-8 text-center">
+                <ScrollFadeIn className="mx-auto max-w-7xl px-6 text-center lg:px-8">
                     <h2 className="text-3xl font-bold tracking-tight text-white mb-6">
                         尋找認同我們價值的夥伴
                     </h2>
@@ -246,7 +270,7 @@ export default function AboutPage() {
                             聯絡我們
                         </Link>
                     </div>
-                </div>
+                </ScrollFadeIn>
             </div>
         </div>
     );

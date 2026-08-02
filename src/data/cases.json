@@ -17,7 +17,8 @@
       "/uploads/1771551383088_55c5804b-5583-4d44-83ca-b5c5af1b07d2.png",
       "/uploads/1771551392788_b207b8ac-eb93-4b57-93b3-abf941d01b3a.jpeg",
       "/uploads/1771551829145_LINE_ALBUM_灃輝三期空拍_260220_1.jpg",
-      "/uploads/1771551999230_c4ca1765-a253-4625-969d-1b170d97c0c5.png"
+      "/uploads/revamping-iv-curve-sample-19.jpg",
+      "/uploads/revamping-iv-curve-sample-20.jpg"
     ]
   },
   {
@@ -38,5 +39,22 @@
       "/uploads/1771557991639_LINE_ALBUM_大門基礎預埋_260220_2.jpg"
     ],
     "youtubeUrl": "https://youtu.be/Mo4EltlgTQ0?si=kQv340S2oN3VQsRO"
+  },
+  {
+    "id": "consultancy-499kw-green-energy-optimization",
+    "title": "499kW 高壓用戶綠能轉型最佳化路徑",
+    "clientName": "高壓用電工廠",
+    "location": "台灣 (工業用電戶)",
+    "description": "本案為 499kW 太陽光電系統，原規劃以併內線全額躉售給台電為主。吉陽能源進一步匯入工廠一整年的用電負載資料，並比對同期太陽能發電數據，重新評估全額躉售、純賣綠電與自發自用三種模式，找出每度電最有價值的配置路徑。",
+    "challenge": "客戶原先規劃將太陽能發電全額躉售給台電，費率約 4.72 元/度。但隨著綠電交易與 T-REC 憑證市場成熟，單一躉售模式未必能創造最高收益。客戶需要知道：維持全額躉售、改賣綠電，或轉為自發自用，哪一種才是真正有利的電力策略。",
+    "solution": "吉陽能源以「年度用電資料 x 年度發電資料」建立財務模型，模擬三種基本方案：1. 全額躉售給台電。 2. 純賣綠電給售電業者。 3. 自發自用、餘電躉售並搭配綠電憑證銷售。透過逐時比對工廠負載與太陽能發電曲線，計算自用比例、餘電比例、對應電價與憑證收益。",
+    "result": "1. 全額躉售給台電時，每度電價值約 4.72 元。 2. 純賣綠電給售電業者時，每度電價值提升至 5.20 元，年度收入增加近 29 萬元。 3. 自發自用搭配綠電憑證時，每度電綜合價值可達 5.59 至 5.99 元。 4. 在三種方案中，自發自用為本案效益最佳路徑，能同時降低購電支出、保留餘電收益並創造憑證附加價值。",
+    "professionalInsight": "電力顧問的價值，不是只判斷太陽能能不能裝，而是把用電型態、台電電價、綠電交易、憑證價格與餘電處理一起算清楚。每一度電在不同情境下都有不同價值，真正的顧問服務，就是幫企業從單一發電收益，走向整體電力資產最佳化。",
+    "category": "Consultancy",
+    "images": [
+      "/images/consultancy/factory-load-analysis.jpg",
+      "/images/consultancy/green-power-trading.jpg",
+      "/images/consultancy/renewable-policy.jpg"
+    ]
   }
 ]

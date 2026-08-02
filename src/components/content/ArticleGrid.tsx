@@ -23,11 +23,11 @@ export function ArticleGrid({ articles, title, className }: ArticleGridProps) {
                     {articles.map((post) => (
                         <article key={post.id} className="flex max-w-xl flex-col items-start justify-between bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow p-5 border border-gray-100">
                             {post.image && (
-                                <Link href={`/articles/${post.slug}`} className="w-full relative h-48 mb-4 rounded-md overflow-hidden bg-gray-100 block">
+                                <Link href={`/articles/${post.slug}`} className="relative mb-4 block w-full overflow-hidden rounded-md bg-gray-100 aspect-square">
                                     {/* In a real app, use next/image. For mock, we use a placeholder if needed or just an img tag */}
                                     <div className="absolute inset-0 bg-gray-200 flex items-center justify-center text-gray-400">
                                         {post.image.startsWith('/') ? (
-                                            <img src={post.image} alt={post.title} className="w-full h-full object-cover" />
+                                            <img src={post.image} alt={post.title} className="h-full w-full object-contain" />
                                         ) : (
                                             "Image Placeholder"
                                         )}

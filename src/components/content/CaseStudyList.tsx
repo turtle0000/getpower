@@ -18,7 +18,7 @@ const getYouTubeId = (url: string) => {
 };
 
 const getNumberedItems = (text: string) => {
-    const items = [...text.matchAll(/(?:^|\s)(\d+)\.\s*([\s\S]*?)(?=\s+\d+\.|$)/g)]
+    const items = [...text.matchAll(/(?:^|\s)(\d+)\.\s+([\s\S]*?)(?=\s+\d+\.\s+|$)/g)]
         .sort((a, b) => Number(a[1]) - Number(b[1]))
         .map((match) => match[2].trim())
         .filter(Boolean);
