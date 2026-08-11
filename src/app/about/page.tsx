@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AboutCoreServices } from "@/components/content/AboutCoreServices";
 import { AboutLocations } from "@/components/content/AboutLocations";
 import { AboutMilestones } from "@/components/content/AboutMilestones";
 import { ScrollFadeIn } from "@/components/ui/ScrollFadeIn";
@@ -67,7 +68,11 @@ export default function AboutPage() {
                         </p>
                     </ScrollFadeIn>
 
-                    <div className="mx-auto mt-8 max-w-6xl sm:mt-10">
+                    <ScrollFadeIn delay={0.05}>
+                        <AboutCoreServices />
+                    </ScrollFadeIn>
+
+                    <div className="mx-auto mt-10 max-w-6xl sm:mt-14">
                         <ScrollFadeIn className="scroll-shine relative overflow-hidden rounded-lg bg-white px-4 py-10 sm:px-8 lg:px-10 lg:py-14">
                             <div className="relative z-10 mb-12 flex items-center justify-start">
                                 <h3 className="text-3xl font-bold tracking-normal text-accent sm:text-4xl">
